@@ -433,6 +433,12 @@ export default function ComboTree(props: ComboTreeMultiEntityContainerProps): Re
             }
 
             if (event.key === "Enter" || event.key === " ") {
+                // A space typed in the search box is text ("Fee Schedule"), not "toggle the active node".
+                const target = event.target as HTMLElement | null;
+                const typing = !!target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA");
+                if (event.key === " " && typing) {
+                    return;
+                }
                 if (!activeNode?.selectable) {
                     return;
                 }

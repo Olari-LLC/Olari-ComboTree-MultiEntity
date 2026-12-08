@@ -59,8 +59,10 @@ export function useDropdown(props: UseDropdownProps): UseDropdownResult {
             }
         };
 
-        document.addEventListener("mousedown", handleClickOutside);
-        return () => document.removeEventListener("mousedown", handleClickOutside);
+        // "click", not "mousedown": closing on mousedown can resize the page between press and release, so the
+        // button under the pointer (for example Save in a popup) moved away and the first click was lost.
+        document.addEventListener("click", handleClickOutside, true);
+        return () => document.removeEventListener("click", handleClickOutside, true);
     }, [isOpen, close]);
 
     // Close on Escape key

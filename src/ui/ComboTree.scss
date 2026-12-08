@@ -89,7 +89,7 @@
     }
 
     &__chip {
-        display: inline-flex;
+        display: inline-block;
         align-items: center;
         background-color: var(--combotree-chip-bg);
         color: var(--combotree-chip-text);
@@ -97,7 +97,7 @@
         padding: 2px 8px;
         font-size: 11px;
         line-height: 18px;
-        max-width: 180px;
+        max-width: 100%;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
